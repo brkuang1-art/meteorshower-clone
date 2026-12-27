@@ -139,3 +139,69 @@ soundButton.addEventListener("click", () => {
     ambience.gain.setTargetAtTime(0.35, audioContext.currentTime, 0.12);
   }
 });
+
+const exploreButton = document.querySelector(".explore");
+const proxyPanel = document.querySelector("#proxy-panel");
+const proxyClose = document.querySelector(".proxy-close");
+const proxyForm = document.querySelector("#proxy-form");
+const proxyAddress = document.querySelector("#proxy-address");
+const proxyFrame = document.querySelector("#proxy-frame");
+const proxyStatus = document.querySelector("#proxy-status");
+
+let scramjetController;
+let scramjetFrame;
+
+function setProxyOpen(isOpen) {
+  proxyPanel.classList.toggle("is-open", isOpen);
+  proxyPanel.setAttribute("aria-hidden", String(!isOpen));
+  if (isOpen) {
+    proxyAddress.focus();
+  }
+}
+
+async function initScramjet() {
+  if (!window.initBootstrap) {
+    throw new Error("Scramjet bootstrap is unavailable");
+  }
+  scramjetController = await window.initBootstrap();
+  scramjetFrame = scramjetController.createFrame(proxyFrame);
+  proxyStatus.textContent = "Scramjet ready";
+}
+
+async function navigate(url) {
+  try {
+    proxyStatus.textContent = "Loading...";
+    if (!scramjetController) await initScramjet();
+
+    const trimmed = url.trim();
+    if (!trimmed) return;
+
+    let destination;
+    if (/^(https?:\/\/)/i.test(trimmed)) {
+      destination = trimmed;
+    } else if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(trimmed)) {
+      destination = `https://${trimmed}`;
+    } else {
+      destination = `https://www.google.com/search?q=${encodeURIComponent(trimmed)}`;
+    }
+
+    await scramjetFrame.go(destination);
+  } catch (error) {
+    proxyStatus.textContent = `Unable to load: ${error.message}`;
+  }
+}
+
+exploreButton.addEventListener("click", () => {
+  setProxyOpen(true);
+  if (!scramjetController) {
+    initScramjet().catch((error) => {
+      proxyStatus.textContent = `Unable to start: ${error.message}`;
+    });
+  }
+});
+
+proxyClose.addEventListener("click", () => setProxyOpen(false));
+proxyForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  navigate(proxyAddress.value);
+});

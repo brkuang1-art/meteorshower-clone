@@ -1,0 +1,14 @@
+{
+  "name": "meteorshower-scramjet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@mercuryworkshop/proxy-bootstrap": "*",
+    "express": "^4.21.2"
+  }
+}

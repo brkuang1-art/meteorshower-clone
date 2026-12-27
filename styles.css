@@ -348,6 +348,102 @@ footer p span { margin-right: 14px; color: #d6d5d1; }
 .explore span { font-size: 15px; transition: transform 180ms ease; }
 .explore:hover span { transform: translate(3px, -3px); }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.proxy-panel {
+  position: fixed;
+  z-index: 20;
+  inset: 92px 4.2vw 74px;
+  display: none;
+  grid-template-rows: 58px 24px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: rgba(9, 10, 16, 0.96);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+}
+
+.proxy-panel.is-open {
+  display: grid;
+}
+
+.proxy-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.proxy-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54px;
+  height: 40px;
+}
+
+.proxy-form input,
+.proxy-form button,
+.proxy-close {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+}
+
+.proxy-form input {
+  min-width: 0;
+  padding: 0 14px;
+  outline: none;
+}
+
+.proxy-form input:focus {
+  border-color: rgba(244, 242, 236, 0.38);
+}
+
+.proxy-form button,
+.proxy-close {
+  cursor: pointer;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.proxy-form button {
+  border-left: 0;
+}
+
+.proxy-close {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.proxy-status {
+  padding: 6px 14px 0;
+  color: #858891;
+  font: 400 8px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#proxy-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
 @media (max-width: 900px) {
   main {
     grid-template-columns: 1fr 220px;
@@ -380,4 +476,11 @@ footer p span { margin-right: 14px; color: #d6d5d1; }
   footer { height: 64px; padding-inline: 22px; }
   footer p { display: none; }
   .explore { margin-left: auto; }
+  .proxy-panel {
+    inset: 76px 0 64px;
+    grid-template-rows: 58px 24px minmax(0, 1fr);
+  }
+  .proxy-toolbar { padding: 8px; }
+  .proxy-close { font-size: 0; width: 40px; padding: 0; }
+  .proxy-close::after { content: "×"; font-size: 16px; }
 }
